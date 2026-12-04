@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@srinivashtechie | Tech Lab, Custom ROMs & AI Agents</title>
+  <meta name="description" content="Official interactive tech hub and engineering blog for @srinivashtechie by Srinivash." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Ambient Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">
+          <span>ST</span>
+          <span class="pulse-ring"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">@srinivashtechie</span>
+          <span class="brand-sub">TECH LAB &amp; BLOG</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#videos" class="nav-link">Videos</a>
+        <a href="#blogs" class="nav-link">Engineering Blog</a>
+        <a href="#terminal-lab" class="nav-link">Interactive CLI</a>
+        <a href="#ecosystem" class="nav-link">Channels</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-btn" id="themeToggle" title="Switch Graphite / Pure AMOLED Black" aria-label="Toggle AMOLED Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+        <a href="https://www.youtube.com/@srinivashtechie?sub_confirmation=1" target="_blank" rel="noopener" class="btn-subscribe">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>Subscribe</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container reveal">
+      <div class="hero-content">
+        <div class="status-chip">
+          <span class="status-dot"></span>
+          <span>ONLINE • SRINIVASH'S HARDWARE &amp; SOFTWARE LAB</span>
+        </div>
+        <h1>
+          Rooting, Hacking &amp; <br>
+          <span class="gradient-heading">Building With AI.</span>
+        </h1>
+        <p class="hero-desc">
+          The official interactive portal for <strong>@srinivashtechie</strong>. Stream channel builds right here, test commands in the browser terminal, and dive into full technical breakdowns of wireless AI agents, LineageOS custom ROMs, and OpenWrt networking.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#videos" class="btn-primary">
+            <span>▶ Watch Interactive Videos</span>
+          </a>
+          <a href="#blogs" class="btn-glass">
+            <span>Read Tech Write-Ups</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-val" data-target="100">0</span><span class="metric-plus">%</span>
+            <span class="metric-label">Hands-On Builds</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val" id="totalLikesMetric">148</span>
+            <span class="metric-label">Community Likes</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val">2</span>
+            <span class="metric-label">Creator Channels</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Terminal in Hero -->
+      <div class="hero-terminal glass-card">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <span class="term-title">srinivash@lab-node:~ (interactive)</span>
+          <span class="term-badge">LIVE SHELL</span>
+        </div>
+        <div class="term-output" id="termOutput">
+          <div class="line muted">Welcome to @srinivashtechie interactive shell v2.4</div>
+          <div class="line muted">Type <span class="cmd-hint">help</span>, <span class="cmd-hint">adb</span>, <span class="cmd-hint">rom</span>, <span class="cmd-hint">openwrt</span>, or <span class="cmd-hint">neofetch</span> below.</div>
+          <div class="line"><span class="prompt">➜ ~</span> <span class="cmd-text">neofetch --short</span></div>
+          <div class="line accent">Host: @srinivashtechie | Stack: Linux • Android Root • OpenWrt • AI Agents</div>
+        </div>
+        <form class="term-input-row" id="termForm" autocomplete="off">
+          <span class="prompt">➜ ~</span>
+          <input type="text" id="termInput" placeholder="Enter command (e.g. help, adb, videos)..." aria-label="Terminal command input" />
+          <button type="submit" class="term-run-btn">Run</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="container section-block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">VIDEO ARCHIVE</span>
+          <h2>Watch &amp; Explore Channel Uploads</h2>
+          <p>Click any video to stream it directly in the built-in theater player or open its companion guide.</p>
+        </div>
+        <div class="filter-pills" id="videoFilters">
+          <button class="pill-btn active" data-filter="all">All</button>
+          <button class="pill-btn" data-filter="ai">AI Agents</button>
+          <button class="pill-btn" data-filter="android">Custom ROM &amp; Root</button>
+          <button class="pill-btn" data-filter="gaming">Gaming</button>
+        </div>
+      </div>
+
+      <div class="video-grid" id="videoGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Engineering Blog Section -->
+    <section id="blogs" class="container section-block reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">TECHNICAL DOCUMENTATION</span>
+          <h2>Deep-Dive Articles &amp; Tutorials</h2>
+          <p>Full walkthroughs, copy-paste commands, and architecture notes from the videos.</p>
+        </div>
+        <div class="blog-toolbar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="blogSearch" placeholder="Filter by ADB, LineageOS, OpenWrt..." />
+          </div>
+          <button class="pill-btn" id="bookmarkFilterBtn" title="Show saved articles">★ Saved (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="blog-grid" id="blogGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Interactive CLI Showcase Section -->
+    <section id="terminal-lab" class="container section-block reveal">
+      <div class="lab-banner glass-card">
+        <div class="lab-info">
+          <span class="eyebrow">COMMAND REFERENCE</span>
+          <h2>Quick Lab Snippets</h2>
+          <p>One-click copy commands featured across <strong>@srinivashtechie</strong> experiments.</p>
+        </div>
+        <div class="snippet-list">
+          <div class="snippet-item">
+            <div>
+              <span class="snippet-label">Wireless ADB Bridge</span>
+              <code>adb tcpip 5555 && adb connect 192.168.29.104:5555</code>
+            </div>
+            <button class="copy-btn" data-copy="adb tcpip 5555 && adb connect 192.168.29.104:5555">Copy</button>
+          </div>
+          <div class="snippet-item">
+            <div>
+              <span class="snippet-label">Trigger Camera Shutter via ADB</span>
+              <code>adb shell input keyevent 27</code>
+            </div>
+            <button class="copy-btn" data-copy="adb shell input keyevent 27">Copy</button>
+          </div>
+          <div class="snippet-item">
+            <div>
+              <span class="snippet-label">Check Bootloader / Fastboot Device</span>
+              <code>fastboot devices && fastboot getvar unlocked</code>
+            </div>
+            <button class="copy-btn" data-copy="fastboot devices && fastboot getvar unlocked">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Ecosystem -->
+    <section id="ecosystem" class="container section-block reveal">
+      <div class="ecosystem-grid">
+        <div class="eco-card glass-card">
+          <div class="eco-badge yt-red">MAIN CHANNEL</div>
+          <h3>@srinivashtechie</h3>
+          <p>Live hardware tinkering, AI agents controlling mobile devices, Samsung custom ROM flashing, root workflows, and gaming.</p>
+          <a href="https://www.youtube.com/@srinivashtechie" target="_blank" rel="noopener" class="btn-primary">Open @srinivashtechie ↗</a>
+        </div>
+        <div class="eco-card glass-card">
+          <div class="eco-badge cyan">TECH SHORTS &amp; EXPLAINERS</div>
+          <h3>nanopixel</h3>
+          <p>Crisp, high-signal tech explainers, visual breakdowns, and bite-sized engineering Shorts.</p>
+          <a href="https://www.youtube.com/@nanopixel" target="_blank" rel="noopener" class="btn-glass">Open nanopixel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>@srinivashtechie</strong> • Built by Srinivash • Deployed on Cloudflare Pages</p>
+      <div class="footer-links">
+        <a href="#videos">Videos</a>
+        <a href="#blogs">Blog</a>
+        <a href="https://www.youtube.com/@srinivashtechie" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video Theater Modal -->
+  <div class="modal-overlay" id="videoModal" aria-hidden="true">
+    <div class="modal-box video-modal-box">
+      <div class="modal-top">
+        <span class="modal-tag" id="videoModalTag">VIDEO PLAYER</span>
+        <button class="close-btn" id="closeVideoModal" aria-label="Close video">✕</button>
+      </div>
+      <div class="player-frame-wrap">
+        <iframe id="ytPlayerFrame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-modal-footer">
+        <div>
+          <h3 id="videoModalTitle"></h3>
+          <p id="videoModalDesc"></p>
+        </div>
+        <div class="video-modal-btns">
+          <button class="btn-glass" id="videoModalArticleBtn">Read Companion Article →</button>
+          <a id="videoModalExtLink" href="#" target="_blank" rel="noopener" class="btn-subscribe">Open on YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Blog Reader & Comments Modal -->
+  <div class="modal-overlay" id="blogModal" aria-hidden="true">
+    <div class="modal-box blog-modal-box">
+      <div class="modal-top">
+        <span class="modal-tag" id="blogModalTag">ARTICLE</span>
+        <div class="modal-top-actions">
+          <button class="pill-btn" id="modalLikeBtn">♥ Like (<span id="modalLikeCount">0</span>)</button>
+          <button class="pill-btn" id="modalBookmarkBtn">★ Save</button>
+          <button class="close-btn" id="closeBlogModal" aria-label="Close article">✕</button>
+        </div>
+      </div>
+      <article class="article-content" id="blogModalBody"></article>
+
+      <!-- Interactive Reader Discussion Section -->
+      <div class="comments-section">
+        <h4>Reader Discussion &amp; Notes (<span id="commentCount">0</span>)</h4>
+        <form class="comment-form" id="commentForm">
+          <input type="text" id="commentAuthor" placeholder="Your name (e.g., Alex)" required maxlength="32" />
+          <textarea id="commentText" rows="2" placeholder="Ask a question or share your setup..." required maxlength="300"></textarea>
+          <button type="submit" class="btn-primary">Post Comment</button>
+        </form>
+        <div class="comment-list" id="commentList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
